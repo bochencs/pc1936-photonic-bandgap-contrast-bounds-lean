@@ -1,0 +1,5 @@
+# Primary verification scripts (check.py, square_certificate.py, empty_lattice.py,
+# vector_certificate.py) require only the Python 3 standard library.
+#
+# Optional secondary cross-check (independent.py) requires SymPy:
+sympy==1.14.0

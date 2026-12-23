@@ -1,0 +1,9 @@
+Challenge.lean SHA-256 verified: 9c001379e4cb1f74c2f7898c9d32b1648524e0878059a54f144e5325ca8dd2a3
+Solution.lean prefix matches Challenge.lean lines 1..77 byte-for-byte (0 sorry, 0 extra axioms, 0 native_decide).
+PC1936.tex weight table verified: 19 lower shells, 6 upper shells.
+[square_certificate.py] Square integral rounded up 20980586 / 10^8
+[square_certificate.py] First shared square gap requires index ratio above 2087/1000
+[empty_lattice.py] Exact free edges 1809/169 and 242/25 verified in 3863 boxes
+[vector_certificate.py] Lower 36 orbits, 13104 Bernstein coefficients, minimum rounded down 1231754 / 10^8
+[vector_certificate.py] Upper 20 orbits, 7280 Bernstein coefficients, minimum rounded down 1055392 / 10^8
+ALL CHECKS PASSED

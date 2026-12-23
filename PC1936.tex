@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.94in,bottom=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype,booktabs,xcolor,titlesec,fancyhdr,lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{accent}{HTML}{006B6F}
+\definecolor{rulegray}{HTML}{B3C4C9}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\color{accent}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{26pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{{\sffamily\footnotesize\bfseries\color{ink}PC-1936}}
+\fancyhead[R]{{\sffamily\footnotesize\color{ink}COMPLETE PHOTONIC GAPS}}
+\fancyfoot[R]{{\sffamily\small\color{ink}\thepage\ \ /\ \ \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.55pt}
+\renewcommand{\headrule}{{\color{rulegray}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat w}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\renewcommand{\theequation}{\arabic{equation}}
+\begin{document}
+{\sffamily\small\bfseries\color{accent} VARIATIONAL BOUNDS \quad / \quad PHOTONIC CRYSTALS}\par
+\vspace{5pt}
+{\color{ink}\fontsize{24}{27}\selectfont\bfseries
+Contrast thresholds for complete photonic gaps in square and body-centred cubic lattices\par}
+\vspace{7pt}
+
+A dielectric can lower the frequency of a Bloch wave by concentrating material where its electric field is intense. Opening a full gap also requires keeping other frequencies high. We quantify this constraint using the same scalar material in two distinct variational tests. The estimates hold for all measurable layouts, including intermediate permittivities and arbitrarily fine features.
+
+\subsection*{Results}
+Normalize the essential infimum of relative permittivity to one. Write $1\le\eps\le K$ almost everywhere and $\rho=\sqrt K$. The permeability is constant. A gap of relative width $\delta$ has frequency ratio at least $R=(2+\delta)/(2-\delta)$, with $0<\delta<2$. The lower and upper frequencies are positive. Band numbers start at one. The same contrast thresholds apply without normalization to any measurable permittivity satisfying $1\le\eps\le c$ almost everywhere: dividing $\eps$ by $\operatorname{ess\,inf}\eps\ge1$ preserves the frequency ratio $R$ and decreases the upper contrast bound to $K=c/\operatorname{ess\,inf}\eps\le c$.
+
+\textbf{Theorem 1.} On a square lattice, a common first gap of TE and TM satisfies
+\begin{equation}
+ \frac{4\rho+6-2\rho^2+16(R^2-1)}{8(\rho^2-1)}
+ <\frac{20981}{100000}.
+ \label{eq:square}
+\end{equation}
+In particular $\rho>2.087$. Both polarizations have exactly one band below this interval. This last qualification matters for common gaps between different pairs of bands.
+
+\textbf{Theorem 2.} For a three-dimensional body-centred cubic (BCC) lattice, a complete transverse Maxwell gap after band 136 requires, with $R_*=2003/1997$,
+\begin{equation}
+ K>\begin{cases}
+  \big(115+(R^2-1)/(R_*^2-1)\big)/100,&1<R\le R_*,\\
+  (29/25)(R/R_*)^2,&R\ge R_* .
+ \end{cases}
+ \label{eq:bcc}
+\end{equation}
+Thus $\rho>\sqrt{23/20}$ for any positive gap and $\rho>\sqrt{29/25}=1.07703296\ldots$ at $\delta=0.003$.
+The exact empty-lattice index bound is
+$B_0=(2003/1997)\sqrt{(1809/169)/(242/25)}=1.05472960\ldots$.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Index threshold & Empty lattice & Titov [2] & Here\\
+\midrule
+Square, first shared gap & $\sqrt2$ & $\sqrt{19}/3$ & $2.087$\\
+BCC, 136/137, $0.3\%$ & $B_0$ & $\sqrt{(B_0^2-2^{-180})/(1-2^{-180})}$ & $\sqrt{29/25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+General electromagnetic response limits and variational upper bounds on photonic band gaps have been studied in [3, 4]. Itin [1, Supplement S7] reports the BCC empty-lattice comparison in permittivity units, $B_0^2\simeq1.112$. Titov [2] proved a strict improvement using the overlap of two finite Fourier spaces. Here we use the transverse coupling inside a shell, control the omitted modes by a resolvent inequality, and count several eigenvalues simultaneously. The integer and rational Python certificates verify the numerical inequalities in Theorems 1 and 2 across the full parameter range. In addition, \texttt{Solution.lean} provides a complete, self-contained Lean~4.35.0 formalization of Theorem~2 at $\delta=0.003$ (\texttt{bcc136\_sharper\_contrast} with contrast bound $\sqrt{29/25}$), verified by \texttt{leanchecker} using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (Section~8).
+
+\newpage
+\section{A finite test with a rigorous bound on the tail}
+Use normalized cell measure. Let $D$ be diagonal in a Fourier basis, with positive entries $d_g$ repeated for the allowed polarizations. Let $J$ isometrically synthesize their vector fields in cell $L^2$. Write $W=J^*wJ$ for compression of multiplication by a scalar $0\le w\le1$. Let $g_0=K-1>0$. The homogeneous case has no complete gap, since every wavevector folds into a reciprocal cell.
+
+\textbf{Lemma.} Suppose $z<\inf_g d_g$, $z>0$ and $s>Kz$. Suppose also that only finitely many $d_g<s$. If
+\begin{equation}
+ D-z(I+g_0W)
+ \label{eq:inertia}
+\end{equation}
+is nonpositive on an $r$-dimensional subspace of its form domain, the finite compression to $d_g<s$ satisfies
+\begin{equation}
+ W_{\rm fin}-\operatorname{diag} G(d_g)\quad
+ \text{is nonnegative on a subspace of dimension at least }r,
+ \qquad
+ G(d)=\frac{(s-Kz)(d-z)}{g_0 z(s-d)} .
+ \label{eq:threshold}
+\end{equation}
+The conclusion also holds with strict signs. No assumption on the Fourier support of $w$ is needed.
+
+\textit{Proof.} Set $T=\sqrt w J$, and change variables by $(D-z)^{1/2}$. Then
+$B=\sqrt{zg_0}\,T(D-z)^{-1/2}$ satisfies $\norm{Bu}\ge\norm{u}$ on a subspace of dimension $r$. On its image, $\norm{B^*v}\ge\norm{v}$ by Cauchy--Schwarz applied to $\langle B^*Bu,u\rangle$. Put
+\[
+ H(d)=(d-z)^{-1}-(s-z)^{-1},\qquad d<s .
+\]
+Since $TT^*\le I$, we have
+\[
+ BB^*\le \frac{zg_0}{s-z}I+zg_0T_{\rm fin}H T_{\rm fin}^* .
+\]
+Here $T_{\rm fin}$ is $T$ restricted to the retained columns. The scalar coefficient of $I$ is strictly below one. Applying the same image argument to $H^{1/2}T_{\rm fin}^*$ and changing variables by $H^{1/2}$ gives \eqref{eq:threshold}, since
+\[
+ \left(\frac{1}{zg_0}-\frac{1}{s-z}\right)H(d)^{-1}=G(d).
+\]
+This also proves the strict version. \hfill$\square$
+
+\subsection*{Why this test gives a lower frequency bound}
+Write the relevant gradient or curl as $C=JD^{1/2}$ on nonzero modes. If the magnetic form $\norm{\eps^{-1/2}Ch}^2$ is at most $z\norm{h}^2$, then
+\[
+ \norm h^4=|\langle Ch,JD^{-1/2}h\rangle|^2
+ \le z\norm h^2\langle D^{-1/2}h,(I+g_0W)D^{-1/2}h\rangle ,
+\]
+where $w=(\eps-1)/g_0$. Thus \eqref{eq:inertia} is nonpositive on the transformed subspace $D^{-1/2}h$. All Fourier changes preserve dimension.
+
+\newpage
+\section{A square crystal with both polarizations}
+Use frequency units for which the first free squared frequencies are $2$ at the corner $M$ and $1$ at the two face centres $X,Y$. Take the cell to be the $2\pi$-periodic torus with coordinates $(x,y)$ for the Fourier indices of $w$. Put
+\[
+ f=\int w,\qquad H=\max_{\sigma=\pm1}|\wh(1,\sigma)|,\qquad
+ r=\min\{|\wh(1,0)|,|\wh(0,1)|\}.
+\]
+Each coefficient has modulus at most $f$. Write $\lambda$ for squared frequency throughout.
+
+\subsection*{An upper edge from TM}
+The TM Rayleigh quotient is $\int|\nabla u|^2/\int\eps |u|^2$, with the Bloch phase understood. On the two lowest free waves at $X$, the numerator is the identity, and the denominator matrix has diagonal $1+g_0 f$ and off-diagonal of modulus $g_0|\wh(1,0)|$. The corresponding pair at $Y$ uses $\wh(0,1)$. Therefore
+\[
+ \min_{X,Y}\lambda_2^{\rm TM}\le \frac{1}{1+g_0(f-r)} .
+\]
+A common first gap of ratio at least $R$ forces
+$\lambda_1^{\rm TE}(M)\le 1/A$ with $A=R^2[1+g_0(f-r)]$.
+
+\subsection*{A lower edge from TE}
+The TE form is $\int\eps^{-1}|\nabla u|^2$. At $M$ the lowest four free waves have vectors $(\pm1,\pm1)$. Their normalized gradients are orthogonal for adjacent corners and collinear for opposite corners. Consequently the compression $W_{\rm fin}$ at $d=2$ is a sum of two $2\times2$ blocks. Its largest eigenvalue is $f+H$. The next shell is at $s=10$.
+
+If $K<10A$, the lemma with $z=1/A$ gives
+\begin{equation}
+ f+H\ge \frac{(10A-K)(2A-1)}{8g_0 A}
+       =\frac{20A-10-2K+K/A}{8g_0}.
+ \label{eq:corner}
+\end{equation}
+For $K\ge10A$ the right side is nonpositive, so this inequality remains valid. The TE minimum is attained by compactness of the periodic form embedding. Equivalently one may use a slightly larger $z$ and take a limit.
+
+Since $4A+K/A\ge4\sqrt K$ and $A\ge R^2+g_0(f-r)$, \eqref{eq:corner} implies
+\begin{equation}
+ \frac{4\sqrt K+6-2K+16(R^2-1)}{8g_0}
+ \le H+2r-f .
+ \label{eq:linear}
+\end{equation}
+The right side uses the same material at both test momenta. Estimating the two fractions of material independently would lose this restriction.
+
+\newpage
+\section{A joint bound on three Fourier coefficients}
+Use $2r\le|\wh(1,0)|+|\wh(0,1)|$. Express each modulus by its maximizing phase. A reflection and two translations of the torus give
+\begin{equation}
+ H+2r-f
+ \le \max_\theta\int [\cos x+\cos y+\cos(x+y+\theta)-1]_+\,d\mu,
+ \label{eq:joint}
+\end{equation}
+where $[v]_+=\max(v,0)$ and $d\mu=dx\,dy/(2\pi)^2$. In this step we used only $0\le w\le1$ to replace $w$ times the trigonometric polynomial by its positive part.
+
+\subsection*{The maximizing phase}
+For fixed $x$, translate $y$ to put the two $y$-dependent terms in the form $b\cos y$, with $b=2|\cos((x+\theta)/2)|$. Put $a=1-\cos x$. Write
+\[
+ [b\cos y-a]_+=\int_0^\infty {\bf1}_{a<t}{\bf1}_{b\cos y>t}\,dt .
+\]
+For $\cos y>0$ the two conditions define circular arcs in $x$, centred at $0$ and $-\theta$. Their lengths are independent of $\theta$. At $\theta=0$ the smaller arc is contained in the larger one. For $\cos y\le0$ the integrand vanishes. Integration proves that $\theta=0$ is a maximizer.
+
+By reflection symmetry in $x,y$ after the translation, followed by $u=x/2$, the maximum in \eqref{eq:joint} is
+\[
+ I=\frac4{\pi^2}\int_0^{\pi/2}\int_0^{\pi/2}
+       [\cos u\cos y-1+\cos^2u]_+\,dy\,du.
+\]
+The integrand decreases in each variable. For $N=2048$, take the upper sum using the left endpoint in each coordinate. The file \texttt{square\_certificate.py} uses rational upper bounds $c_j$ on $\cos(j\pi/(2N))$ from the degree-12 cosine Taylor polynomial at $314159j/(200000N)$, rounded up to a multiple of $10^{-10}$. The alternating remainder has the required sign. Machin's identity and alternating arctangent sums verify $3.14159<\pi$. Thus
+\[
+ I\le \frac1{N^2}\sum_{i,j=0}^{N-1}[c_i c_j-1+c_i^2]_+
+ \le \frac{20980586}{10^8}<\frac{20981}{10^5}.
+\]
+Together with \eqref{eq:linear} this proves \eqref{eq:square}. At $R=1$ the left side of \eqref{eq:square} decreases for $\rho>1$, since the derivative has the sign of $-4(\rho+1)^2$. At $\rho=2087/1000$ it exceeds $20981/10^5$. This finishes Theorem 1.
+
+\subsection*{An analytic check}
+There is also a short analytic check of the weaker threshold $\rho>2$. In the integral before substituting $u=x/2$, use $[b\cos y-a]_+\le(b-a)_+[\cos y]_+$. Integrating gives
+\[
+ I\le \frac{4\sin(x_0/2)+\sin x_0-x_0}{\pi^2}<\frac14,\qquad
+ x_0=2\arccos((\sqrt5-1)/2).
+\]
+Indeed $x_0>1.8$ by the degree-six cosine lower bound at $0.9$, and $\sin(x_0/2)<0.79$. At $(\rho,R)=(2,1)$ the left side of \eqref{eq:square} equals $1/4$.
+
+\newpage
+\section{Two vector tests at fixed band number}
+Use conventional reciprocal coordinates. For BCC the reciprocal lattice is
+$\Lambda=\{g\in\Z^3:\sum g_i\text{ is even}\}$. The primitive-coordinate map is $T(x,y,z)=(y+z,x+z,x+y)$, so $\Lambda=T\Z^3$. To use a specified primitive reciprocal cell, reduce $T^{-1}k$ modulo $\Z^3$. The resulting lattice translation simply relabels the Fourier modes.
+
+At a nonzero Bloch point $k$ modulo $\Lambda$, set $p_g=k+g$ and $d_g=|p_g|^2$. Each mode has two transverse polarizations. In the magnetic form $C$ is the Bloch curl. Its normalized columns $J_g$ span $p_g^\perp$. In particular,
+\begin{equation}
+ J_gJ_g^*=P_g=I-\frac{p_g p_g^{\mathsf T}}{d_g},
+ \qquad \norm{J_g^*J_h}_{\rm HS}^2=\tr(P_gP_h)
+ =1+\frac{(p_g\cdot p_h)^2}{d_gd_h}.
+ \label{eq:polar}
+\end{equation}
+Here $J_g$ denotes the constant column amplitudes, with the plane-wave phase suppressed. We use the usual magnetic min--max values. Coercivity relative to the free curl on this transverse space gives compact resolvent. Fourier polynomials form a core by equivalence of form norms, so the min--max values agree with those using finite sums only.
+
+For $0\le t\le1$ set $K=(115+t)/100$ and $R_t^2=1+t(R_*^2-1)$. Suppose $1\le\eps\le K$. Fix $w=(\eps-1)/(K-1)$ and $f=\int w$. Use the targets
+\begin{equation}
+ z=10-\frac9{200}t-\frac{26+t}{25}f,\qquad Z=R_t^2z.
+ \label{eq:targets}
+\end{equation}
+We will exhibit momenta with $\lambda_{136}(k_1)>z$ and $\lambda_{137}(k_2)<Z$. This excludes a complete gap of ratio at least $R_t$, since then $Z<R_t^2\lambda_{136}(k_1)\le\lambda_{137}(k_2)$.
+
+For $R\ge R_*$ it suffices to use $t=1$. If the actual contrast $K'$ exceeds $K=29/25$, truncate the material at $K$ to obtain $\eps'=\min(\eps,K)$. Then $\eps'\le\eps\le(K'/K)\eps'$. By min--max, each squared frequency increases by a factor in $[1,K'/K]$. A gap ratio $R$ therefore leaves at least $R\sqrt{K/K'}$, which must be less than $R_*$. This gives the second branch of \eqref{eq:bcc}.
+
+\subsection*{Lower test}
+At $k_L=(4,4,3)/13$, omit all $65$ wavevectors with $d<1757/169$. If $\lambda_{136}\le z$, the spectral subspace below or at $z$ has an intersection of dimension at least $136-2\cdot65=6$ with the remaining space. Use the lemma with $s_L=2537/169$. There are $57$ retained wavevectors with $1757/169\le d<s_L$. The tests $z<1757/169$ and $Kz<s_L$ hold for all $f,t$ by the endpoint bounds. The lemma gives at least six nonnegative directions for $W_{\rm fin}-\operatorname{diag}G(d)$.
+
+\subsection*{Upper test}
+At $k_U=(2,2,2)/5$, use all $71$ wavevectors with $d\le242/25$ as a trial space. If $\lambda_{137}\ge Z$, the shifted form $C^*\eps^{-1}C-ZI$ has a nonnegative subspace of dimension at least $142-136=6$ within the trial space. This follows by intersection with the orthogonal complement of the first $136$ eigenvectors.
+
+The scalar chord inequality $\eps^{-1}\le K^{-1}[1+g_0(1-w)]$, followed by the substitution $v=D^{1/2}h$, now gives at least six nonpositive directions for
+\[
+ D^{-1}-\frac{1}{KZ}\big[I+g_0(I-W)\big]
+\]
+on the trial space. This is the reciprocal form of the same lemma.
+
+\newpage
+\section{Fourier variance under cubic symmetry}
+For the upper test use $d'=1/d$, $z'=1/(KZ)$ and $s'=1/s_U$ with $s_U=162/25$. We have $KZ>242/25$ and $Z>s_U$. This leaves $34$ wavevectors with $s_U<d\le242/25$, removing $37$ from the $71$. In particular $G$ in \eqref{eq:threshold} now applies to $1-w$.
+
+In the following notation $W_v=J_{\rm fin}^*vJ_{\rm fin}$. In either test, failure of the desired strict inequality implies that
+\begin{equation}
+ Y(W_v-\bar v I)-\operatorname{diag} A(d)
+ \quad\text{is nonnegative on at least six dimensions}.
+ \label{eq:finite}
+\end{equation}
+Here $\bar v=\int v$ and the substitutions into $Y(G-\bar v)$ give
+\begin{align}
+ v=w,\quad &Y=z, &
+ A_L(d)&=\frac{(s_L-Kz)(d-z)}{g_0(s_L-d)}-zf ,
+ \label{eq:AL}\\
+ v=1-w,\quad &Y=Z, &
+ A_U(d)&=\frac{(Z-s_U)(KZ-d)}{g_0(d-s_U)}-Z(1-f).
+ \label{eq:AU}
+\end{align}
+
+Choose arbitrary positive scalar weights $\beta(d)$ repeated on both polarizations, with diagonal matrix $B$. Congruence by $\sqrt B$ in \eqref{eq:finite} and addition of $I$ give a Hermitian matrix with at least six eigenvalues at least one. Its squared Hilbert--Schmidt norm must be at least six. By \eqref{eq:polar}, this implies
+\begin{align}
+ 6 &\le D_0+Y^2\sum_{g\ne h}\beta(d_g)\beta(d_h)
+       \tr(P_gP_h)|\wh(g-h)|^2, \label{eq:HS}\\
+ D_0&=2\sum_g(1-\beta(d_g)A(d_g))^2. \nonumber
+\end{align}
+Both sums use only the retained wavevectors. The diagonal of $W_v-\bar v I$ vanishes identically.
+
+\subsection*{Averaging the implications}
+If the desired strict band inequality fails at every signed permutation of the test momentum, average \eqref{eq:HS} over the 48 signed permutations. The material remains fixed. Each ordered difference $g-h$ runs uniformly over its orbit $O$. Define
+\[
+ T_O=\frac1{|O|}\sum_{g-h\in O}\beta(d_g)\beta(d_h)\tr(P_gP_h).
+\]
+Parseval gives $\sum_{q\ne0}|\wh(q)|^2=\int w^2-f^2\le f(1-f)$. Thus a necessary condition for simultaneous failure is
+\begin{equation}
+ 6\le D_0+Y^2 f(1-f)\max_O T_O .
+ \label{eq:budget}
+\end{equation}
+Orbits absent from the finite sums contribute zero. No crystallographic symmetry of $w$ has entered the argument.
+
+\textbf{Proposition 1 (Point-group orbit-averaged bound for a general lattice and band index $j$).}
+Let $\Lambda\subset\R^3$ be a three-dimensional reciprocal lattice preserved by a finite orthogonal point group $\mathcal G\subset O(3)$, and let $1\le\eps\le K$ almost everywhere with $g_0=K-1>0$, $w=(\eps-1)/g_0$, and $f=\int w$.
+\begin{enumerate}
+ \item \emph{Lower-band test.} Fix a momentum $k_1\notin\Lambda$, a target $z>0$, and a cutoff $s_L>Kz$. Let $N_{\rm skip}=|\{g\in\Lambda:|k_1+g|^2\le z\}|$ (or the count below any intermediate threshold $d_{\rm min}>z$), assume $r_L=j-2N_{\rm skip}\ge1$, and let $\mathcal M_L=\{g\in\Lambda:d_{\rm min}\le |k_1+g|^2<s_L\}$. For any positive weights $\beta_L(d_g)$ and $A_L(d)$ from \eqref{eq:AL}, if $\lambda_j(\sigma k_1)\le z$ for every $\sigma\in\mathcal G$, then
+ \begin{equation}
+  r_L \le 2\sum_{g\in\mathcal M_L}\big(1-\beta_L(d_g)A_L(d_g)\big)^2
+        + z^2 f(1-f)\max_{O} T_O^{(L)},
+  \label{eq:prop-lower}
+ \end{equation}
+ where the maximum runs over $\mathcal G$-orbits $O\subset\Lambda\setminus\{0\}$, with
+ \[
+  T_O^{(L)}=\frac{1}{|O|}\sum_{\substack{g,h\in\mathcal M_L\\ g-h\in O}}\beta_L(d_g)\beta_L(d_h)\tr(P_gP_h).
+ \]
+ \item \emph{Upper-band test.} Fix a momentum $k_2\notin\Lambda$, a target $Z>0$, a finite trial set $\mathcal T\subset\Lambda$ with $\max_{g\in\mathcal T}d_g<KZ$ and $r_U=2|\mathcal T|-j\ge1$, and a lower cutoff $s_U\in(0,Z)$. Let $\mathcal M_U=\{g\in\mathcal T:d_g>s_U\}$. For any positive weights $\beta_U(d_g)$ and $A_U(d)$ from \eqref{eq:AU}, if $\lambda_{j+1}(\sigma k_2)\ge Z$ for every $\sigma\in\mathcal G$, then
+ \begin{equation}
+  r_U \le 2\sum_{g\in\mathcal M_U}\big(1-\beta_U(d_g)A_U(d_g)\big)^2
+        + Z^2 f(1-f)\max_{O} T_O^{(U)},
+  \label{eq:prop-upper}
+ \end{equation}
+ with $T_O^{(U)}=|O|^{-1}\sum_{g,h\in\mathcal M_U,\,g-h\in O}\beta_U(d_g)\beta_U(d_h)\tr(P_gP_h)$.
+\end{enumerate}
+In particular, if for every $f\in[0,1]$ there exist $z(f)$ and $Z(f)=R^2 z(f)$ for which both \eqref{eq:prop-lower} and \eqref{eq:prop-upper} fail strictly, then no measurable layout with $1\le\eps\le K$ can open a complete gap of frequency ratio at least $R$ after band $j$.
+
+\textit{Proof.} Repeat the derivation of \eqref{eq:HS}--\eqref{eq:budget} with subspace dimension $r_L=j-2N_{\rm skip}$ in the lower test and $r_U=2|\mathcal T|-j$ in the upper test, averaging over $\sigma\in\mathcal G$ so each nonzero difference $g-h$ distributes uniformly over its $\mathcal G$-orbit $O$, and bounding $\sum_{O}\sum_{q\in O}|\wh(q)|^2\le f(1-f)$ by Parseval's inequality. \hfill$\square$
+
+\newpage
+\section{An exact certificate on the whole fill interval}
+Take $\beta(d)=(24+t)[(1-f)b_0+fb_1]/(25\cdot10^6)$ from the table. The first column is $169d$ for the lower test, $25d$ for the upper test. The numbers are trial weights. Their optimality plays no role.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\quad\quad}rrr@{\quad\quad}rrr@{}}
+\toprule
+\multicolumn{6}{c}{Lower test} & \multicolumn{3}{c}{Upper test}\\
+\cmidrule(r){1-6}\cmidrule(l){7-9}
+$169d$&$b_0$&$b_1$&$169d$&$b_0$&$b_1$&$25d$&$b_0$&$b_1$\\
+\midrule
+1757&648341&506385&2147&37793&24300&182&8344&15904\\
+1809&264066&294402&2225&25983&16256&192&14290&26217\\
+1835&209019&199956&2277&19603&12174&202&24112&43956\\
+1861&182153&154588&2329&14350&8840&212&38507&67305\\
+1913&132492&98608&2355&12085&7403&222&63725&103862\\
+1939&113020&80969&2381&9950&6079&242&231097&254873\\
+1965&95134&67131&2433&6142&3737&&&\\
+2043&63521&42309&2459&4439&2697&&&\\
+2069&54400&36492&2485&2863&1733&&&\\
+2121&41851&27729&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each orbit define the polynomial
+\[
+ q_O(f,t)=\left(\frac{K-1}{0.16}\right)^2
+ \left[1-\frac{D_0+Y^2 f(1-f)T_O}{6}\right] .
+\]
+Its degree is at most six in $f$ and twelve in $t$. Indeed $(K-1)A$ has degrees at most two and five by \eqref{eq:AL} and \eqref{eq:AU}. The file \texttt{vector\_certificate.py} gives the following exact bounds.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Orbits & Bernstein coefficients & Smallest coefficient, rounded down\\
+\midrule
+Lower & 36 & 13104 & $1231754/10^8$\\
+Upper & 20 & 7280 & $1055392/10^8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Enumerate $g\in[-4,4]^3\cap\Lambda$. An omitted coordinate has magnitude at least $5-2/5$, beyond both cutoffs. Group differences by sorted absolute coordinates. With $m$ nonzero coordinates and multiplicities $n_i$ of the distinct absolute values (including $0$ with multiplicity $3-m$), the orbit size is $6\cdot2^m/\prod_i n_i!$.
+
+On each quarter $f=(a+y)/4$, $a=0,1,2,3$, convert in $y,t$ successively on $[0,1]$ with degrees $n=6,12$. For a polynomial $p$ in the current variable, coefficient $j$ is the coefficient of $u^j$ in
+\[
+ \sum_{i=0}^n p(i/n)\prod_{\ell\ne i}\frac{(n-\ell)u-\ell}{i-\ell}
+\]
+divided by $\binom nj$, by interpolating at $u/(1+u)$ and multiplying by $(1+u)^n$. Bernstein basis functions are nonnegative and sum to one. Hence $q_O>0$ everywhere, contradicting \eqref{eq:budget} for both tests and proving Theorem 2.
+
+The file \texttt{independent.py} reads the table, forms the $3\times3$ projectors and sums all 48 transforms. It converts only in $t$ by the monomial formula $t^h\mapsto\binom{j}{h}/\binom{12}{h}$. Exact real-root counts prove positivity on $[0,1]$ for all 728 coefficient polynomials in $f$.
+
+\newpage
+\section{The exact empty-lattice comparison}
+In conventional coordinates, order the values $|k+g|^2$ for $g\in\Lambda$ with one entry per wavevector. The physical bands 136 and 137 correspond to entries 68 and 69. At zero momentum we count two static branches, as in the limit from nonzero momentum. In a min--max definition with all three constant fields at zero this means shifting the index by one.
+
+Subtract a nearest reciprocal vector and apply a signed permutation. It suffices to cover $0\le z_3\le z_2\le z_1\le1$, $z_1+z_2\le1$, by comparison with the nearest vectors of types $(1,1,0)$ and $(2,0,0)$. At either claimed edge no coordinate of $g$ outside $[-4,4]$ can matter since then $|k+g|\ge4$.
+
+At $k_L$ precisely 67 entries lie below $1809/169$ and four equal it. At $k_U$ precisely 62 lie below $242/25$ and nine equal it. We certify the first value as the global maximum of entry 68, the second as the global minimum of entry 69.
+
+\subsection*{Local checks near the equalities}
+For $\norm v_\infty\le1/512$, all entries off the relevant shell stay on their original sides. The script checks this by bounding the change by $2|k+g|_1/512+3/512^2$.
+At $k_L$, the convex hull of the four vectors $13(k_L+g)$ on the shell contains all six signed coordinate unit vectors. Hence some shell vector satisfies
+\[
+  2(k_L+g)\cdot v+|v|^2
+  \le -2\norm v_\infty/13+3\norm v_\infty^2\le0 .
+\]
+At $k_U$ every seven of the nine shell vectors contain a tetrahedron with the origin in its interior. Therefore at most six shell vectors have strictly negative dot product with $v$. Entry 69 cannot fall below $242/25$. Both convex hull checks use signed $3\times3$ minors to test positivity of barycentric coordinates.
+
+\subsection*{The rest of the zone}
+The script \texttt{empty\_lattice.py} subdivides the unit cube by bisection of each coordinate. On each closed box, summing the three separate minima and maxima of squared coordinates gives exact lower and upper squared distances, since each shifted interval has integral endpoints after scaling by the common denominator and has length one in scaled units. At least 68 upper bounds must be at most $1809/169$, and at most 68 lower bounds may be strictly below $242/25$. Each test may also use its local check. Boxes disjoint from the wedge may be discarded. This procedure terminates after 3863 visited boxes. It proves both edge values and the comparison $B_0^2<29/25$.
+
+\newpage
+\section{Machine-verified Lean 4.35.0 formalization}
+The companion file \texttt{Solution.lean} provides a complete, self-contained formalization in Lean~4.35.0 (Mathlib) of Theorem~2 at $\delta=0.003$ against the exact definitions in \texttt{Challenge.lean} (\texttt{namespace PC001936}). It proves
+\[
+ \begin{aligned}
+ &\exists\,\text{\texttt{bound}}:\R,\quad
+ \text{\texttt{emptyLatticeBound}}<\text{\texttt{bound}}\;\wedge\\
+ &\qquad \forall\,\eps\,c,\;
+ \text{\texttt{PermittivityWithin}}\;\eps\;c
+ \to \text{\texttt{HasCompleteGap}}\;\eps
+ \to \text{\texttt{bound}}\le\sqrt{c},
+ \end{aligned}
+\]
+with explicit witness $\text{\texttt{bound}}=\sqrt{29/25}$.
+
+Because \texttt{Challenge.lean} defines the Bloch curl form core on finitely supported Fourier fields \texttt{Mode $\to_0$ Amplitude} and defines \texttt{minMax} directly as an infimum over $j$-dimensional transverse subspaces, the entire formal proof avoids unbounded operator theory and infinite Fourier completeness:
+\begin{enumerate}
+ \item \emph{Measure theory and finite Bessel inequality.} Orthonormality of \texttt{planeWave} on $[0,1]^3$ is proved via Fubini's theorem and the fundamental theorem of calculus, yielding $\sum_{q\in F}|\wh(q)|^2\le\int w^2-f^2\le f(1-f)$ for every finite $F\subset\Z^3\setminus\{0\}$.
+ \item \emph{Strict comparison with the empty-lattice bound.} Pure natural-number binary-split box trees (\texttt{upperTree}, $76$ leaves at denominator $16$; \texttt{lowerTree}, $96$ leaves at denominator $32$) are evaluated by kernel reflexivity (\texttt{rfl}) to certify $\sup_k\lambda_{136}^{(0)}(k)\le 219/20$ and $\inf_k\lambda_{137}^{(0)}(k)\ge 19/2$ over the Voronoi wedge, giving $\text{\texttt{emptyLatticeBound}}\le(2003/1997)\sqrt{(219/20)/(19/2)}<\sqrt{29/25}$.
+ \item \emph{Finite-dimensional spectral and resolvent reductions.} Every finite-dimensional transverse subspace is supported on a finite mode set $M$. In the lower test, taking $z'=z+\delta$ for arbitrarily small $\delta>0$ yields an actual $136$-dimensional subspace with Rayleigh quotient at most $z'$; pointwise AM--GM gives the magnetic-to-electric reduction without operator square roots, the finite-dimensional resolvent cutoff and Hilbert--Schmidt bound apply on \texttt{ModeSpace}, and continuity in $z'$ passes to $\delta\to 0^+$. In the upper test, finite-dimensional Hermitian eigendecomposition on the $142$-dimensional trial space produces the $6$-dimensional subspace directly.
+ \item \emph{Single-envelope $B_3$ orbit certificates.} Fixing $t=1$, all $36$ lower orbits are uniformly bounded on $[0,1]$ by $(215(1-f)^2+371(1-f)f+162f^2)/1000$ and all $20$ upper orbits by $(166(1-f)^2+385(1-f)f+228f^2)/1000$ via pure-\texttt{Nat} kernel reflexivity (\texttt{rfl}), leaving two univariate degree-$6$ polynomials certified strictly positive on $[0,1/2]$ and $[1/2,1]$ in the Bernstein basis.
+\end{enumerate}
+Compilation of \texttt{Solution.lean} succeeds with zero errors, zero warnings, and zero \texttt{sorry}. Both \texttt{\#print axioms bcc136\_sharper\_contrast} (reporting only \texttt{[propext, Classical.choice, Quot.sound]}, without \texttt{Lean.ofReduceBool}) and independent kernel replay (\texttt{leanchecker --verbose Solution}) pass cleanly, as recorded in \texttt{lean\_check.log}.
+
+\vspace{10pt}
+{\small
+\textbf{References}\par
+[1] A. Itin, \emph{Packing the Bragg sphere: complete three-dimensional photonic band gaps at the refractive index of polymers (1.55)}, \href{https://arxiv.org/abs/2611.32789v2}{arXiv:2611.32789v2}, Supplement S7 (2026).\par
+[2] D. Titov, \emph{A strict contrast improvement for a complete vector Maxwell gap},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/398}{Physics Commons 398}, \href{https://github.com/DTitovAI/physics-commons-research/blob/7f70a788b03d058e161dca2f719e0dd737a2a947/pc-1936/proof.md}{proof at 7f70a788b03d} (2026).\par
+[3] P. Chao, B. Strekha, R. Kuate Defo, S. Molesky, and A. W. Rodriguez, \emph{Physical limits on electromagnetic response}, \emph{Nature Reviews Physics} \textbf{4}, 543--559 (2022), \href{https://arxiv.org/abs/2109.05667}{arXiv:2109.05667}.\par
+[4] M. C. Rechtsman and S. Torquato, \emph{Method for obtaining upper bounds on photonic band gaps}, \emph{Physical Review B} \textbf{80}, 155126 (2009).
+}
+\end{document}

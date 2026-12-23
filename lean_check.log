@@ -1,0 +1,17 @@
+=== Toolchain ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== Input SHA-256 ===
+9c001379e4cb1f74c2f7898c9d32b1648524e0878059a54f144e5325ca8dd2a3  Challenge.lean
+d6c3f84fd42654896dc80366a46f020068c0194b5baaa1f96b99d56d039ac128  Solution.lean
+=== Prefix Equivalence Check (Challenge.lean lines 1..77 vs Solution.lean lines 1..77) ===
+prefix_identical=true
+=== Standalone Compilation (Solution.lean -> Solution.olean) ===
+build_exit=0
+build_seconds=154
+=== Exact Signature & Axiom Verification ===
+'bcc136_sharper_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify_exit=0
+=== Kernel Replay (leanchecker --verbose Solution) ===
+replaying Solution
+leanchecker_exit=0
+leanchecker_seconds=110
